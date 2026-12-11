@@ -14,6 +14,13 @@ input[type="date"]::-webkit-date-and-time-value{text-align:left;min-height:1.6em
   .fields>.date-field{grid-column:1/-1}
   .fields>.date-field input{min-height:46px}
 }
+
+/* iOS date input sizing fix */
+.fields>label,.extra-grid>label{min-width:0}
+.fields input,.fields select,.extra-grid input{display:block;min-width:0;max-width:100%;width:100%}
+input[type="date"]{-webkit-appearance:none;appearance:none;min-width:0;max-width:100%;width:100%;box-sizing:border-box}
+input[type="date"]::-webkit-date-and-time-value{text-align:left;min-height:1.6em}
+@media(max-width:750px){.fields,.extra-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.fields>.date-field{grid-column:1/-1}.fields>.date-field input{min-height:46px}}
 </style></head><body><main><header><div><div class="brand">MAIA / SHOP LEDGER</div><h1>我的经营账本</h1><p>手动记一笔，利润自动算。每一毛钱都看得见。</p></div><div class="actions"><button id="csv">导出 Excel 可读 CSV</button><button id="backup">备份数据</button><button id="restore">恢复备份</button><input type="file" id="file" accept=".json,application/json" class="hide"></div></header>
 <div id="storageWarning" class="notice hide">浏览器无法保存本地数据，关闭页面前请务必点击“备份数据”。</div>
 <div class="panel-head" style="margin-bottom:0"><div><span class="tag">拼多多 · 一件代发</span></div><div class="segments" id="ranges"><button data-range="today">今天</button><button data-range="month">本月</button><button data-range="all" class="active">全部</button></div></div>
